@@ -13,6 +13,21 @@ app.use(express.json());
 //establishing connection with mongodb
 connectDB(MONGO_URI);
 
+// Root route
+app.get("/", (req, res) => {
+  res.status(200).json({
+    message: "MVC Express Movies API is running",
+    endpoints: {
+      listMovies: "GET /api/v1/movies",
+      filterByCategory: "GET /api/v1/movies?category=Sci-Fi",
+      getMovie: "GET /api/v1/movies/:id",
+      createMovie: "POST /api/v1/movies",
+      updateMovie: "PUT /api/v1/movies/:id",
+      deleteMovie: "DELETE /api/v1/movies/:id",
+    },
+  });
+});
+
 app.use("/api/v1/movies", movieRoutes);
 
 //404
